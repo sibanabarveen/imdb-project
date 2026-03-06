@@ -11,13 +11,11 @@ def load_data():
     if not os.path.exists(DB_PATH):
         st.error(f"Database not found: {DB_PATH}")
         st.stop()
-<<<<<<< HEAD
-    conn = sqlite3.connect(DB_PATH)
-    # Loading exactly as it exists in your SQLite file
-=======
 
     conn = sqlite3.connect(DB_PATH)
->>>>>>> 92f9696 (Initial commit)
+    # Loading exactly as it exists in your SQLite file
+
+    conn = sqlite3.connect(DB_PATH)
     df = pd.read_sql("SELECT * FROM movies", conn)
     conn.close()
     return df
@@ -27,12 +25,10 @@ df = load_data()
 # ---------------- SIDEBAR FILTERS ----------------
 st.sidebar.header("🎛 Filters")
 
-<<<<<<< HEAD
 # Handle comma-separated genre strings
 all_genres = sorted(set(g.strip() for genres in df["genre"].dropna().str.split(",") for g in genres))
 
 selected_genres = st.sidebar.multiselect("Select Genres", all_genres, default=all_genres)
-=======
 all_genres = sorted(
     set(
         g.strip()
@@ -44,33 +40,27 @@ all_genres = sorted(
 selected_genres = st.sidebar.multiselect(
     "Select Genres", all_genres, default=all_genres
 )
->>>>>>> 92f9696 (Initial commit)
 
 min_rating = st.sidebar.slider("Minimum Rating", 0.0, 10.0, 5.0, 0.1)
 min_votes = st.sidebar.number_input("Minimum Votes", 0, value=1000, step=1000)
 
-<<<<<<< HEAD
 min_dur, max_dur = st.sidebar.slider("Duration (minutes)", 0, 300, (60, 180))
 
 # ---------------- DATA FILTERING ----------------
 # Use 'duration_min' to match the schema shown in your database screenshot
 duration_col = "duration_min" if "duration_min" in df.columns else "duration_minutes"
-=======
 min_dur, max_dur = st.sidebar.slider(
     "Duration (minutes)", 0, 300, (60, 180)
 )
->>>>>>> 92f9696 (Initial commit)
 
 filtered_df = df[
     (df["rating"] >= min_rating) &
     (df["votes"] >= min_votes) &
-<<<<<<< HEAD
     (df[duration_col].between(min_dur, max_dur))
 ].copy()
 
 filtered_df = filtered_df[
     filtered_df["genre"].apply(lambda x: any(g in x for g in selected_genres) if isinstance(x, str) else False)
-=======
     (df["duration_minutes"].between(min_dur, max_dur))
 ]
 
@@ -79,12 +69,10 @@ filtered_df = filtered_df[
         lambda x: any(g in x for g in selected_genres)
         if isinstance(x, str) else False
     )
->>>>>>> 92f9696 (Initial commit)
 ]
 
 # ---------------- METRICS ----------------
 c1, c2, c3 = st.columns(3)
-<<<<<<< HEAD
 if not filtered_df.empty:
     c1.metric("🎥 Movies", len(filtered_df))
     c2.metric("⭐ Avg Rating", round(filtered_df["rating"].mean(), 2))
@@ -145,7 +133,6 @@ st.subheader("📋 Full Movie Data")
 display_df = filtered_df.reset_index(drop=True)
 display_df.index = display_df.index + 1
 st.dataframe(display_df, use_container_width=True)
-=======
 
 c1.metric("🎥 Movies", len(filtered_df))
 c2.metric("⭐ Avg Rating", round(filtered_df["rating"].mean(), 2))
@@ -191,4 +178,3 @@ st.pyplot(fig3)
 # ---------------- DATA TABLE ----------------
 st.subheader("📋 Movie Data")
 st.dataframe(filtered_df, use_container_width=True)
->>>>>>> 92f9696 (Initial commit)
